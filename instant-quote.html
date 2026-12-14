@@ -71,14 +71,6 @@
     .hero-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:100px}
 
 
-/* WHY SECTION */
-    .why-section{max-width:820px;margin:0 auto;padding:0 20px 60px}
-    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-    .why-card{background:var(--w);border:1px solid var(--br);border-radius:var(--rl);padding:22px 18px}
-    .why-ico{font-size:24px;margin-bottom:10px}
-    .why-card h3{font-size:15px;font-weight:700;color:var(--td);margin-bottom:6px}
-    .why-card p{font-size:13px;color:var(--tmu);line-height:1.6}
-
     /* FOOTER */
     footer{background:#080f18;padding:40px 20px 22px}
     .footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:16px}
@@ -221,12 +213,7 @@
     <p style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px">&#128197; Instant Pricing Tool</p>
     <h1>Epoxy Floor Cost Calculator</h1>
     <p class="hero-desc">Enter your square footage and describe your concrete, then share your contact details to see a price range.</p>
-    <div class="hero-badges">
-      <span class="hero-badge">&#11088; Google Verified 5-Star</span>
-      <span class="hero-badge">&#128274; 15-Year Written Warranty</span>
-      <span class="hero-badge">&#128142; Diamond Grinding Standard</span>
-      <span class="hero-badge">&#9889; 1-Day Installation</span>
-    </div>
+
   </div>
 </section>
 
@@ -236,53 +223,63 @@
 <input type="hidden" name="form-name" value="calculator">
 <p hidden><label>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <input type="hidden" name="page_url">
-<div class="steps"><strong>1 · Project details</strong><strong>2 · Unlock price</strong></div>
 <div data-project>
-<h2>Floor coating cost calculator</h2>
+<div class="steps"><strong>Step 1: Project details</strong><strong>Step 2: Unlock price</strong></div>
+<h2>Step 1: Enter project details</h2>
+<p>Choose your options to calculate your estimated price range.</p>
+<p data-color hidden></p>
 <div class="lead-grid"><label>Project type<select required name="project_type"><option>Garage Floor</option><option>Basement / Man Cave</option><option>Patio / Outdoor</option><option>Commercial</option><option>Shop / Outbuilding</option></select></label>
-<label>Square feet<input name="sq_ft" type="number" min="1" required placeholder="e.g. 550"></label>
+<label>Square footage<input name="sq_ft" type="number" min="1" required placeholder="e.g. 550"></label>
 <label>Coating system<select required name="system"><option>Full Broadcast Flake</option></select></label><label>Concrete condition<select required name="concrete_condition"><option>Good Condition</option><option>Average / Minor Repairs</option><option>Cracks / Pitting / More Prep</option></select></label></div><label>Project layout<select required name="layout_difficulty"><option>Standard Open Area</option><option>Some Edges / Obstacles</option><option>Tight / Detailed Layout (More Labor Required)</option></select></label>
 <details><summary>Common project sizes</summary><div class="presets"><button type="button" data-size="250" data-type="0">1-car · 250 ft²</button><button type="button" data-size="450" data-type="0">2-car · 450 ft²</button><button type="button" data-size="650" data-type="0">3-car · 650 ft²</button><button type="button" data-size="400" data-type="1">Basement · 400 ft²</button><button type="button" data-size="300" data-type="2">Patio · 300 ft²</button><button type="button" data-size="1500" data-type="3">Commercial · 1,500 ft²</button></div></details>
-<p data-preview aria-live="polite">Enter square feet to prepare your price range.</p>
-<button type="button" data-next>Unlock my price range →</button>
+<div class="live-box">
+<strong>🔒 Live estimate preview</strong>
+<p>Your estimated price range</p>
+<div class="range-wrap"><span data-preview aria-hidden="true">$—</span>
+<span data-lock role="status">Enter square footage to start calculating</span></div>
+<p>Unlock your price range and request a free on-site estimate in one step.</p>
+</div>
+<button type="button" data-next>Unlock My Price Range →</button>
+<button type="button" data-clear>Reset Calculator</button>
 </div>
 <fieldset disabled hidden>
-<h2>Unlock your price range</h2>
+<h2>Step 2: Unlock your price</h2>
+<p>Enter your contact information to reveal your ballpark estimate.</p>
 <p data-summary></p>
-<button type="button" data-back>← Edit project</button>
-<p>Enter your details to see your estimate and have HH follow up about your project.</p>
 <div class="lead-grid">
 <label>First name<input name="first_name" autocomplete="given-name" required pattern=".*\S.*"></label>
 <label>Last name<input name="last_name" autocomplete="family-name" required pattern=".*\S.*"></label>
 <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
 <label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required></label>
-</div>
 <label>Email<input name="email" type="email" autocomplete="email" required></label>
 <label>Best time to contact<select required name="best_time_to_contact"><option value="">Select one</option><option>Morning (8 AM – noon)</option><option>Afternoon (noon – 5 PM)</option><option>Evening (after 5 PM)</option><option>Any time</option></select></label>
+</div>
 <p role="alert"></p>
-<button type="submit">Reveal my price range →</button>
+<button type="submit">Reveal My Ballpark Price Range →</button>
+<button type="button" data-back>← Back to project details</button>
 </fieldset>
 <input type="hidden" name="estimated_price_low"><input type="hidden" name="estimated_price_high"><input type="hidden" name="estimated_range"><input type="hidden" name="low_rate_per_sqft"><input type="hidden" name="high_rate_per_sqft"><input type="hidden" name="selected_floor_color">
-<small>Standard flake pricing. Premium colors cost extra. We confirm measurements and slab condition on site.</small>
+<aside data-why>
+<h2>Why use this calculator?</h2>
+<p><b>Plan your budget.</b> Measure the length and width in feet and multiply them, or choose a common project size.</p>
+<p><b>Account for prep.</b> Cracks, pitting and detailed layouts can change the amount of work your floor needs.</p>
+<p><b>Confirm the details.</b> We’ll check the slab and measurements on site before providing a written quote. Premium colors cost extra.</p>
+</aside>
 </form>
 <div class="lead-result" hidden tabindex="-1">
-<h2>Your estimated range</h2><output></output><p data-details></p>
-<p>We’ll follow up to confirm the scope and arrange a free on-site estimate.</p>
+<strong>✓ Price unlocked</strong>
+<h2>Estimated ballpark investment</h2>
+<output></output>
+<p data-details></p>
+<h3>What’s included</h3>
+<ul><li>Diamond grinding</li><li>Surface preparation</li><li>Coating installation</li><li>Protective topcoat</li></ul>
+<p>We received your request. We’ll follow up to arrange your free on-site estimate and confirm measurements, repairs and finish options before quoting a final price.</p>
 <a href="tel:8164194287">Call (816) 419-4287</a>
-<button type="button" data-reset>Calculate another floor</button>
+<button type="button" data-reset>Start over</button>
 </div>
 <noscript>Enable JavaScript for instant pricing or <a href="contact.html">request a free estimate</a>.</noscript>
-</div></section>
-<div class="why-section">
-  <p style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pl);margin-bottom:8px">Why This Calculator Works</p>
-  <h2 style="font-size:clamp(22px,2.4vw,30px);font-weight:800;color:var(--td);margin-bottom:8px">Real Numbers for Real Homeowners</h2>
-  <div class="why-grid">
-    <div class="why-card"><div class="why-ico">&#127919;</div><h3>A Real Starting Point</h3><p>Most homeowners want a ballpark number before scheduling an estimate. This gives you a real price range based on your specific project details.</p></div>
-    <div class="why-card"><div class="why-ico">&#128270;</div><h3>Prep Is Factored In</h3><p>Diamond grinding, crack repair, and layout difficulty all affect your final price — and we include them. Unlike other calculators that guess.</p></div>
-    <div class="why-card"><div class="why-ico">&#129309;</div><h3>Ballpark Only — We Come to You</h3><p>This gives you a range, not a final price. The only accurate quote comes from a free on-site visit where we measure and assess your slab.</p></div>
-  </div>
 </div>
-
+</section>
 <footer>
   <div class="footer-inner">
     <img alt="HH Next-Level Epoxy" src="logo.png" style="height:44px;width:auto"/>
