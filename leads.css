@@ -1,0 +1,44 @@
+#calculator { padding:48px 16px; background:#eef3f7; scroll-margin-top:90px }
+#calculator .lead-card { max-width:720px; margin:auto }
+#quote-form, #contactForm, .lead-card { scroll-margin-top:100px }
+.lead-card { background:#fff; color:#172e40; border-radius:18px; padding:clamp(16px,3vw,26px); box-shadow:0 12px 36px #081d3026; text-align:left; min-width:0 }
+.lead-card [hidden] { display:none!important }
+.lead-card h2 { color:#172e40; font:800 clamp(21px,2vw,26px)/1.2 Sora,sans-serif; margin:0 0 15px; letter-spacing:-.6px }
+.lead-card p { font-size:15px; line-height:1.5; margin:10px 0; color:#405568 }
+.lead-card fieldset { border:0; padding:0; min-width:0 }
+.lead-grid,.lead .presets,.lead .steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px }
+.lead label { display:block; font:600 13px/1.4 Sora,sans-serif; margin-bottom:10px; min-width:0 }
+.lead :is(input,select,textarea) { display:block; width:100%; min-width:0; padding:10px; margin-top:4px; border:1px solid #afc0cd; background:#f8fafc; color:#172e40; border-radius:7px; font-weight:400; line-height:1.25; font-family:inherit; font-size:16px }
+.lead textarea { resize:vertical }
+.lead-card button { cursor:pointer; width:100%; border:0; border-radius:9px; padding:14px 8px; color:#132738; background:#e6ff00; font:700 15px/1.35 Sora,sans-serif }
+.lead-card button:hover { background:#d0e900 }
+.lead-card button:disabled { opacity:.6; cursor:wait }
+.lead-card :focus-visible { outline:3px solid #1470a4; outline-offset:2px }
+.lead-card small { display:block; text-align:center; color:#495f70; margin-top:10px; font-size:13px }
+.lead [role=alert] { color:#992415 }
+.lead [role=alert]:empty { display:none }
+.lead summary,.lead-card a { cursor:pointer; color:#235a7d; font-weight:700 }
+.lead .steps strong { color:#607384; border-bottom:3px solid #dce6eb; padding-bottom:10px; margin-bottom:20px; font-size:14px }
+.lead:not(.second) strong:first-child,.lead.second strong:last-child { color:#172e40; border-color:#719000 }
+.lead .presets button,.lead [data-back] { background:#eaf1f6; margin-top:8px; font-size:13px }
+.lead .presets button:hover,.lead [data-back]:hover { background:#d2e2ed }
+.lead [data-preview],.lead [data-summary],.lead-result output { display:block; background:#233f54; color:white; padding:16px; border-radius:10px; margin:16px 0 }
+.lead-result output { color:#e6ff00; font:bold clamp(24px,5vw,38px)/1.3 Sora,sans-serif }
+.lead-result button { margin-top:20px }
+@media(max-width:640px) {
+  #calculator .lead-grid { grid-template-columns:1fr }
+  .hero .hero-inner:has(#quote-form) { padding-top:32px; gap:22px }
+  .hero .hero-inner:has(#quote-form) > div { min-width:0 }
+  .hero .hero-inner:has(#quote-form) > div:first-child { display:contents }
+  .hero .hero-inner:has(#quote-form) > .hero-form-wrap { grid-row:3 }
+  .hero .hero-inner:has(#quote-form) > div:first-child > * { margin-block:0 }
+  .hero .hero-inner:has(#quote-form) h1 { grid-row:2 }
+}
+@media(max-width:370px) { .lead-grid { grid-template-columns:1fr } }
+@media(max-width:1024px) {
+  .hero .hero-inner:has(#quote-form) { grid-template-columns:minmax(0,1fr)!important; gap:18px }
+  .hero .hero-inner:has(#quote-form) > div:first-child { display:contents }
+  .hero .hero-inner:has(#quote-form) > div:first-child > *, #quote-form { grid-column:1; min-width:0 }
+  .hero .hero-inner:has(#quote-form) h1 { grid-row:2 }
+  #quote-form { grid-row:3 }
+}

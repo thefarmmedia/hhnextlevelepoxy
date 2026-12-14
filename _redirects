@@ -149,10 +149,6 @@ https://www.hhnextlevelepoxy.com/* https://hhnextlevelepoxy.com/:splat  301!
 /services-residential-patio-coatings /services-residential-patio-coatings.html  301!
 /services /services.html  301!
 
-# www -> non-www / canonical host (defensive; primary domain handling is
-# also managed at the Netlify site/DNS level)
-https://www.hhnextlevelepoxy.com/* https://hhnextlevelepoxy.com/:splat  301!
-
 # Short link for review requests (text/email customers hhnextlevelepoxy.com/review)
 /review https://g.page/r/CckvoWO9GAFmEBM/review  302!
 /reviews https://g.page/r/CckvoWO9GAFmEBM/review  302!
