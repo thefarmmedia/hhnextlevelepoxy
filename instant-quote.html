@@ -6,13 +6,13 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
-  <title>Instant Garage Floor Quote | HH Next-Level Epoxy</title>
-  <meta name="description" content="Get an instant price range for an epoxy garage, basement or concrete floor coating in Richmond, Kearney and nearby Missouri. Takes about 60 seconds." />
+  <title>Epoxy Floor Cost Calculator | HH Next-Level Epoxy</title>
+  <meta name="description" content="Estimate a flake floor coating for your garage, basement or shop. Enter square footage, concrete condition and layout, then share contact details for a price range." />
   <meta name="robots" content="index, follow" />
   <link href="https://hhnextlevelepoxy.com/instant-quote.html" rel="canonical"/>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Instant Garage Floor Quote | HH Next-Level Epoxy" />
-  <meta property="og:description" content="Get an instant price range for an epoxy garage, basement or concrete floor coating in Richmond, Kearney and nearby Missouri. Takes about 60 seconds." />
+  <meta property="og:title" content="Epoxy Floor Cost Calculator | HH Next-Level Epoxy" />
+  <meta property="og:description" content="Estimate a flake floor coating for your garage, basement or shop. Enter square footage, concrete condition and layout, then share contact details for a price range." />
   <meta property="og:url" content="https://hhnextlevelepoxy.com/instant-quote.html" />
   <meta property="og:image" content="https://hhnextlevelepoxy.com/hh-next-level-epoxy-share.jpg" />
 <meta content="1200" property="og:image:width"/>
@@ -70,65 +70,8 @@
     .hero-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
     .hero-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:100px}
 
-    /* CALCULATOR WRAPPER */
-    .calc-wrap{max-width:820px;margin:0 auto;padding:48px 20px 60px}
 
-    /* PROGRESS */
-    .progress-bar{display:flex;gap:0;margin-bottom:32px;border-radius:var(--rl);overflow:hidden;border:1px solid var(--br)}
-    .prog-step{flex:1;padding:14px 16px;text-align:center;font-size:13px;font-weight:700;color:var(--tmu);background:var(--w);border-right:1px solid var(--br)}
-    .prog-step:last-child{border-right:none}
-    .prog-step.active{background:var(--p);color:var(--w)}
-    .prog-step.done{background:var(--pf);color:var(--p)}
-
-    /* CARD */
-    .calc-card{background:var(--w);border-radius:var(--rl);box-shadow:var(--shm);padding:36px}
-
-    /* FIELDS */
-    .field{margin-bottom:16px}
-    .field label{display:block;font-size:12px;font-weight:700;color:var(--tm);margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase}
-    .field select,.field input{width:100%;padding:13px 16px;border:1.5px solid var(--br);border-radius:var(--r);font-family:'Inter',sans-serif;font-size:15px;color:var(--td);background:var(--w);outline:none;transition:border-color .2s}
-    .field select:focus,.field input:focus{border-color:var(--p)}
-    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-
-    /* LOCKED PREVIEW */
-    .locked-preview{margin:24px 0;padding:24px;border-radius:var(--rl);background:linear-gradient(135deg,var(--pd),var(--p));position:relative;overflow:hidden}
-    .locked-badge{display:inline-block;padding:6px 12px;border-radius:100px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(230,255,0,.25);border:1px solid rgba(230,255,0,.5);color:var(--ac);margin-bottom:10px}
-    .preview-label{font-size:12px;color:rgba(255,255,255,.55);margin-bottom:6px}
-    .preview-range-wrap{position:relative;margin-bottom:12px}
-    .preview-range{font-family:'Sora',sans-serif;font-size:clamp(32px,5vw,52px);font-weight:900;color:var(--w);filter:blur(7px);user-select:none;pointer-events:none;line-height:1}
-    .preview-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:15px;font-weight:800;color:var(--w);text-align:center}
-    .live-status{padding:10px 14px;border-radius:var(--r);background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);font-size:13px;font-weight:600;margin-bottom:10px}
-    .preview-hint{font-size:12px;color:rgba(255,255,255,.55)}
-
-    /* BUTTONS */
-    .btn-primary{display:block;width:100%;background:var(--ac);color:#111827;border:none;padding:15px;border-radius:var(--r);font-family:'Sora',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:background .2s;margin-top:8px}
-    .btn-primary:hover{background:var(--acd)}
-    .btn-reset{display:block;width:100%;background:transparent;color:var(--tmu);border:1.5px solid var(--br);padding:12px;border-radius:var(--r);font-family:'Sora',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-top:10px;transition:all .2s}
-    .btn-reset:hover{background:var(--sf);color:var(--td)}
-    .btn-unlock{display:block;width:100%;background:var(--p);color:#fff;border:none;padding:15px;border-radius:var(--r);font-family:'Sora',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:background .2s;margin-top:4px}
-    .btn-unlock:hover{background:var(--pd)}
-
-    /* UNLOCK FORM */
-    .unlock-card{background:var(--sf);border:1px solid var(--br);border-radius:var(--rl);padding:28px;margin-top:24px}
-    .unlock-card h3{font-size:20px;font-weight:800;color:var(--td);margin-bottom:6px}
-    .unlock-sub{font-size:14px;color:var(--tmu);margin-bottom:20px}
-    .form-note{text-align:center;font-size:11px;color:var(--tmu);margin-top:8px}
-
-    /* RESULT */
-    .result-box{margin-top:24px;background:linear-gradient(135deg,var(--pd),var(--p));border-radius:var(--rl);padding:28px;text-align:center}
-    .result-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px}
-    .result-price{font-family:'Sora',sans-serif;font-size:clamp(36px,5vw,56px);font-weight:900;color:var(--ac);margin-bottom:8px;line-height:1}
-    .result-note{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:20px}
-    .result-includes{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;text-align:left;margin-bottom:20px}
-    .ri{font-size:13px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px}
-    .ri::before{content:'✓';color:var(--ac);font-weight:800;flex-shrink:0}
-    .result-disclaimer{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6}
-    .result-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-    .btn-result-primary{display:block;text-align:center;background:var(--ac);color:var(--pd);padding:14px;border-radius:var(--r);font-family:'Sora',sans-serif;font-size:15px;font-weight:800}
-    .btn-result-primary:hover{background:var(--acd)}
-    .btn-result-secondary{display:block;text-align:center;background:rgba(255,255,255,.1);color:var(--w);border:1px solid rgba(255,255,255,.2);padding:14px;border-radius:var(--r);font-family:'Sora',sans-serif;font-size:15px;font-weight:700}
-
-    /* WHY SECTION */
+/* WHY SECTION */
     .why-section{max-width:820px;margin:0 auto;padding:0 20px 60px}
     .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
     .why-card{background:var(--w);border:1px solid var(--br);border-radius:var(--rl);padding:22px 18px}
@@ -160,11 +103,13 @@
 </script>
 <style>/* footer: center on mobile */@media(max-width:768px){.footer-inner{flex-direction:column;text-align:center}.footer-links{justify-content:center;align-items:center}}</style>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Instant Garage Floor Quote | HH Next-Level Epoxy" name="twitter:title"/>
-<meta content="Get an instant price range for an epoxy garage, basement or concrete floor coating in Richmond, Kearney and nearby Missouri. Takes about 60 seconds." name="twitter:description"/>
+<meta content="Epoxy Floor Cost Calculator | HH Next-Level Epoxy" name="twitter:title"/>
+<meta content="Estimate a flake floor coating for your garage, basement or shop. Enter square footage, concrete condition and layout, then share contact details for a price range." name="twitter:description"/>
 <meta content="https://hhnextlevelepoxy.com/hh-next-level-epoxy-share.jpg" name="twitter:image"/>
 <link href="/motion.css?v=1" rel="stylesheet"/>
 <script defer src="/motion.js?v=1"></script>
+<link rel="stylesheet" href="/leads.css">
+<script defer src="/leads.js"></script>
 </head>
 <body>
 
@@ -207,8 +152,8 @@
 <section class="hero">
   <div class="hero-inner">
     <p style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:14px">&#128197; Instant Pricing Tool</p>
-    <h1>Get a Fast Ballpark Price<br>for Your Epoxy Floor</h1>
-    <p class="hero-desc">Build your project below. We'll generate your estimated range — then unlock your exact ballpark quote.</p>
+    <h1>Epoxy Floor Cost Calculator</h1>
+    <p class="hero-desc">Enter your square footage and describe your concrete, then share your contact details to see a price range.</p>
     <div class="hero-badges">
       <span class="hero-badge">&#11088; Google Verified 5-Star</span>
       <span class="hero-badge">&#128274; 15-Year Written Warranty</span>
@@ -218,133 +163,49 @@
   </div>
 </section>
 
-<div class="calc-wrap">
-  <div class="progress-bar">
-    <div class="prog-step active" id="prog1">1 &#x2022; Project Details</div>
-    <div class="prog-step" id="prog2">2 &#x2022; Unlock Your Price</div>
-    <div class="prog-step" id="prog3">3 &#x2022; Your Price Range</div>
-  </div>
-
-  <!-- STEP 1 -->
-  <div id="step1">
-    <div class="calc-card">
-      <h2 style="font-size:22px;margin-bottom:6px">Step 1: Enter Project Details</h2>
-      <p style="font-size:14px;color:var(--tmu);margin-bottom:24px">Build your project so the calculator can start working immediately.</p>
-
-      <div class="field-row">
-        <div class="field">
-          <label for="projectType">Project Type</label>
-          <select id="projectType">
-            <option value="Garage Floor">Garage Floor</option>
-            <option value="Patio / Porch">Patio / Porch</option>
-            <option value="Basement">Basement</option>
-            <option value="Shop / Outbuilding">Shop / Outbuilding</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="sqft">Approximate Square Footage</label>
-          <input id="sqft" type="number" min="1" placeholder="Example: 550" />
-        </div>
-      </div>
-
-      <div class="field-row">
-        <div class="field">
-          <label for="system">Coating System</label>
-          <select id="system">
-            <option value="Full Broadcast Flake">Full Broadcast Flake</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="condition">Concrete Condition</label>
-          <select id="condition">
-            <option value="Good Condition">Good Condition</option>
-            <option value="Average / Minor Repairs">Average / Minor Repairs</option>
-            <option value="Cracks / Pitting / More Prep">Cracks / Pitting / More Prep</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="difficulty">Project Layout</label>
-        <select id="difficulty">
-          <option value="Standard Open Area">Standard Open Area</option>
-          <option value="Some Edges / Obstacles">Some Edges / Obstacles</option>
-          <option value="Tight / Detailed Layout (More Labor Required)">Tight / Detailed Layout (More Labor Required)</option>
-        </select>
-      </div>
-
-      <!-- LOCKED PRICE PREVIEW -->
-      <div class="locked-preview">
-        <div class="locked-badge">&#128274; Live Estimate Preview</div>
-        <div class="preview-label">Your Estimated Price Range</div>
-        <div class="preview-range-wrap">
-          <div class="preview-range" id="previewRange">$4,850 - $6,200</div>
-          <div class="preview-overlay" id="previewOverlay">Enter your project details to start calculating&#x2026;</div>
-        </div>
-        <div class="live-status" id="liveStatus">Estimated Range: Calculating&#x2026;</div>
-        <div class="preview-hint">Enter your info below to reveal your exact price range + available install dates.</div>
-      </div>
-
-      <button class="btn-primary" id="showUnlockBtn">Unlock Your Exact Quote &#x2192; Takes 10 Seconds</button>
-      <button class="btn-reset" onclick="resetCalc()">Reset Calculator</button>
-    </div>
-
-    <!-- UNLOCK FORM -->
-    <div class="unlock-card hidden" id="unlockCard">
-      <h3>Step 2: Unlock Your Price</h3>
-      <p class="unlock-sub">You're one step away. Enter your information below to instantly reveal your ballpark quote.</p>
-      <form id="leadForm">
-        <div class="field-row">
-          <div class="field">
-            <label for="fname">First Name</label>
-            <input id="fname" type="text" placeholder="John" required />
-          </div>
-          <div class="field">
-            <label for="flname">Last Name</label>
-            <input id="flname" type="text" placeholder="Smith" required />
-          </div>
-          <div class="field">
-            <label for="fphone">Phone Number</label>
-            <input id="fphone" type="tel" placeholder="(816) 555-1234" required />
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="femail">Email Address</label>
-            <input id="femail" type="email" placeholder="you@email.com" required />
-          </div>
-          <div class="field">
-            <label for="fzip">ZIP Code</label>
-            <input id="fzip" type="text" placeholder="64085" required />
-          </div>
-        </div>
-        <button class="btn-unlock" type="submit" id="unlockBtn">&#x1F513; Reveal My Price Range</button>
-        <p class="form-note">&#x1F512; Private &amp; secure. No spam. Response within 1 business day.</p>
-      </form>
-    </div>
-
-    <!-- RESULT -->
-    <div class="result-box hidden" id="resultBox">
-      <div class="result-label">Estimated Ballpark Investment</div>
-      <div class="result-price" id="priceRange">$0 - $0</div>
-      <div class="result-note">Ballpark estimate &#x2022; Final price confirmed after free on-site visit</div>
-      <div class="result-includes">
-        <div class="ri">Full mechanical diamond grinding</div>
-        <div class="ri">Crack &amp; surface repairs as needed</div>
-        <div class="ri">Full broadcast flake system</div>
-        <div class="ri">UV-stable polyaspartic topcoat</div>
-        <div class="ri">Professional primer coat</div>
-        <div class="ri">Written 15-year warranty</div>
-      </div>
-      <div class="result-disclaimer" id="resultText"></div>
-      <div class="result-btns">
-        <a class="btn-result-primary" href="tel:8164194287">&#128222; Call to Schedule</a>
-        <a class="btn-result-secondary" href="contact.html">&#128197; Book Estimate Online</a>
-      </div>
-    </div>
-  </div>
+<section id="calculator" data-no-motion>
+<div class="lead-card">
+<form class="lead" method="POST" name="calculator" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="calculator">
+<p hidden><label>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<input type="hidden" name="page_url">
+<div class="steps"><strong>1 · Project details</strong><strong>2 · Unlock price</strong></div>
+<div data-project>
+<h2>Floor coating cost calculator</h2>
+<div class="lead-grid"><label>Project type<select required name="project_type"><option>Garage Floor</option><option>Basement / Man Cave</option><option>Patio / Outdoor</option><option>Commercial</option><option>Shop / Outbuilding</option></select></label>
+<label>Square feet<input name="sq_ft" type="number" min="1" required placeholder="e.g. 550"></label>
+<label>Coating system<select required name="system"><option>Full Broadcast Flake</option></select></label><label>Concrete condition<select required name="concrete_condition"><option>Good Condition</option><option>Average / Minor Repairs</option><option>Cracks / Pitting / More Prep</option></select></label></div><label>Project layout<select required name="layout_difficulty"><option>Standard Open Area</option><option>Some Edges / Obstacles</option><option>Tight / Detailed Layout (More Labor Required)</option></select></label>
+<details><summary>Common project sizes</summary><div class="presets"><button type="button" data-size="250" data-type="0">1-car · 250 ft²</button><button type="button" data-size="450" data-type="0">2-car · 450 ft²</button><button type="button" data-size="650" data-type="0">3-car · 650 ft²</button><button type="button" data-size="400" data-type="1">Basement · 400 ft²</button><button type="button" data-size="300" data-type="2">Patio · 300 ft²</button><button type="button" data-size="1500" data-type="3">Commercial · 1,500 ft²</button></div></details>
+<p data-preview aria-live="polite">Enter square feet to prepare your price range.</p>
+<button type="button" data-next>Unlock my price range →</button>
 </div>
-
+<fieldset disabled hidden>
+<h2>Unlock your price range</h2>
+<p data-summary></p>
+<button type="button" data-back>← Edit project</button>
+<p>Enter your details to see your estimate and have HH follow up about your project.</p>
+<div class="lead-grid">
+<label>First name<input name="first_name" autocomplete="given-name" required pattern=".*\S.*"></label>
+<label>Last name<input name="last_name" autocomplete="family-name" required pattern=".*\S.*"></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+<label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required></label>
+</div>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Best time to contact<select required name="best_time_to_contact"><option value="">Select one</option><option>Morning (8 AM – noon)</option><option>Afternoon (noon – 5 PM)</option><option>Evening (after 5 PM)</option><option>Any time</option></select></label>
+<p role="alert"></p>
+<button type="submit">Reveal my price range →</button>
+</fieldset>
+<input type="hidden" name="estimated_price_low"><input type="hidden" name="estimated_price_high"><input type="hidden" name="estimated_range"><input type="hidden" name="low_rate_per_sqft"><input type="hidden" name="high_rate_per_sqft"><input type="hidden" name="selected_floor_color">
+<small>Standard flake pricing. Premium colors cost extra. We confirm measurements and slab condition on site.</small>
+</form>
+<div class="lead-result" hidden tabindex="-1">
+<h2>Your estimated range</h2><output></output><p data-details></p>
+<p>We’ll follow up to confirm the scope and arrange a free on-site estimate.</p>
+<a href="tel:8164194287">Call (816) 419-4287</a>
+<button type="button" data-reset>Calculate another floor</button>
+</div>
+<noscript>Enable JavaScript for instant pricing or <a href="contact.html">request a free estimate</a>.</noscript>
+</div></section>
 <div class="why-section">
   <p style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--pl);margin-bottom:8px">Why This Calculator Works</p>
   <h2 style="font-size:clamp(22px,2.4vw,30px);font-weight:800;color:var(--td);margin-bottom:8px">Real Numbers for Real Homeowners</h2>
@@ -373,111 +234,8 @@
 </footer>
 
 <script>
-  const WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/mKWftXzDEgzIfENYYXDA/webhook-trigger/4967e462-883f-4674-b058-c0e6fe28d974';
 
-  function formatCurrency(n) { return '$' + Number(n).toLocaleString(); }
-  function sanitizePhone(p) { return p.replace(/[^\d+]/g, '').trim(); }
-
-  function getProjectData() {
-    const sqft = parseFloat(document.getElementById('sqft').value);
-    if (!sqft || sqft <= 0) return null;
-    const condition = document.getElementById('condition').value;
-    const difficulty = document.getElementById('difficulty').value;
-    let low = 5.5, high = 7.5;
-    if (condition === 'Good Condition') { low += 0.25; high += 0.25; }
-    else if (condition === 'Average / Minor Repairs') { low += 0.50; high += 0.50; }
-    else if (condition === 'Cracks / Pitting / More Prep') { low += 0.75; high += 0.75; }
-    if (difficulty === 'Tight / Detailed Layout (More Labor Required)') { low += 1.0; high += 1.0; }
-    return {
-      projectType: document.getElementById('projectType').value,
-      sqft: String(sqft),
-      estimatedRange: formatCurrency(Math.round(sqft * low)) + ' - ' + formatCurrency(Math.round(sqft * high))
-    };
-  }
-
-  function updateLivePreview() {
-    var data = getProjectData();
-    // Never write real price — always keep dummy blurred text
-    document.getElementById('previewRange').textContent = '$4,850 - $6,200';
-    if (!data) {
-      document.getElementById('previewOverlay').textContent = 'Enter your project details to start calculating...';
-      document.getElementById('liveStatus').textContent = 'Estimated Range: Calculating...';
-    } else {
-      document.getElementById('previewOverlay').textContent = 'Locked — enter your info below to unlock';
-      document.getElementById('liveStatus').textContent = 'Calculating based on ' + Number(data.sqft).toLocaleString() + ' sq ft — unlock below';
-    }
-  }
-
-  ['projectType','sqft','system','condition','difficulty'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) { el.addEventListener('input', updateLivePreview); el.addEventListener('change', updateLivePreview); }
-  });
-
-  document.getElementById('showUnlockBtn').addEventListener('click', function() {
-    var data = getProjectData();
-    if (!data) { alert('Please enter the approximate square footage.'); return; }
-    document.getElementById('unlockCard').classList.remove('hidden');
-    document.getElementById('prog2').classList.add('active');
-    document.getElementById('unlockCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
-
-  document.getElementById('leadForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    var data = getProjectData();
-    if (!data) { alert('Please complete your project details first.'); return; }
-    var first = document.getElementById('fname').value.trim();
-    var last = document.getElementById('flname').value.trim();
-    var name = first + ' ' + last;
-    var phone = sanitizePhone(document.getElementById('fphone').value.trim());
-    var email = document.getElementById('femail').value.trim();
-    var zip = document.getElementById('fzip').value.trim();
-    if (!first || !phone || !email || !zip) { alert('Please complete all fields.'); return; }
-
-    var btn = document.getElementById('unlockBtn');
-    btn.disabled = true; btn.textContent = 'Revealing Price...';
-
-    try {
-      var p = new URLSearchParams();
-      p.append('full_name', name);
-      p.append('firstName', first);
-      p.append('lastName', last);
-      p.append('email', email);
-      p.append('phone', phone);
-      p.append('project_type', data.projectType);
-      p.append('sq_ft', data.sqft);
-      p.append('zip', zip);
-      p.append('estimated_range', data.estimatedRange);
-      p.append('source', 'hhnextlevelepoxy.com - Instant Quote Calculator');
-      await fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: p });
-    } catch(err) { console.error('Webhook error:', err); }
-
-    document.getElementById('priceRange').textContent = data.estimatedRange;
-    document.getElementById('resultText').innerHTML = 'Based on <strong>' + Number(data.sqft).toLocaleString() + ' sq ft</strong> and your project details, your floor project falls in the range above. The next step is a free on-site consultation to confirm measurements and finalize the right system for your space.';
-    document.getElementById('prog3').classList.add('active');
-    document.getElementById('resultBox').classList.remove('hidden');
-    document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    btn.disabled = false; btn.textContent = 'Reveal My Price Range';
-  });
-
-  function resetCalc() {
-    document.getElementById('projectType').value = 'Garage Floor';
-    document.getElementById('sqft').value = '';
-    document.getElementById('system').value = 'Full Broadcast Flake';
-    document.getElementById('condition').value = 'Good Condition';
-    document.getElementById('difficulty').value = 'Standard Open Area';
-    document.getElementById('fname').value = '';
-    document.getElementById('flname').value = '';
-    document.getElementById('fphone').value = '';
-    document.getElementById('femail').value = '';
-    document.getElementById('fzip').value = '';
-    document.getElementById('unlockCard').classList.add('hidden');
-    document.getElementById('resultBox').classList.add('hidden');
-    document.getElementById('prog2').classList.remove('active');
-    document.getElementById('prog3').classList.remove('active');
-    updateLivePreview();
-  }
-
-  function toggleNav() {
+function toggleNav() {
     var btn = document.getElementById('ham');
     var drawer = document.getElementById('drawer');
     btn.classList.toggle('open');
@@ -491,7 +249,7 @@
   }
   window.addEventListener('resize', function() { if (window.innerWidth > 900) closeNav(); });
 
-  updateLivePreview();
+
 </script>
 
 <!-- STICKY MOBILE CALL BUTTON -->
