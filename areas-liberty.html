@@ -222,6 +222,8 @@ nav{background:var(--pd);border-bottom:3px solid var(--ac);position:sticky;top:0
 <style>/* footer: center on mobile */@media(max-width:768px){.ft-top{flex-direction:column;justify-content:center!important;text-align:center}.ft-links{justify-content:center}}</style>
 <link href="/motion.css?v=1" rel="stylesheet"/>
 <script defer src="/motion.js?v=1"></script>
+<link rel="stylesheet" href="/navigation.css">
+<script defer src="/navigation.js"></script>
 </head>
 <body>
 <div class="topbar">
@@ -231,47 +233,98 @@ nav{background:var(--pd);border-bottom:3px solid var(--ac);position:sticky;top:0
 <span style="color:rgba(255,255,255,.2)">·</span>
 <span style="color:rgba(255,255,255,.42);font-size:12px">Richmond &amp; Kearney's Prep-First Epoxy Pros Floor Contractor</span>
 </div>
-<nav>
-<div class="nav-inner">
-<a href="/" style="flex-shrink:0"><img alt="HH Next-Level Epoxy" src="logo.png" style="height:52px;width:auto;display:block"/></a>
-<button aria-label="Menu" class="ham-btn" id="ham" onclick="toggleNav()">
-<span></span><span></span><span></span>
-</button>
-<ul class="nav-menu">
-<li><a class="nav-link" href="about.html">About</a></li>
-<li><a class="nav-link" href="services.html">Services</a></li>
-<li><a class="nav-link" href="areas.html">Areas</a></li>
-<li><a class="nav-link" href="gallery.html">Gallery</a></li>
-<li><a class="nav-link" href="colors.html">Colors</a></li>
-<li><a class="nav-link" href="blog.html">Blog</a></li>
-<li><a class="nav-link" href="instant-quote.html" style="background:rgba(230,255,0,.15);border:1px solid rgba(230,255,0,.35);color:#E6FF00;font-weight:700">⚡ Instant Price</a></li>
-<li><a class="nav-link" href="contact.html" style="background:#E6FF00;color:#111827;padding:9px 18px;font-weight:800;font-size:13px">Get Free Quote ›</a></li>
-</ul>
+<!-- HH navigation -->
+<nav class="hh-nav" aria-label="Main">
+<div class="hh-bar">
+<a href="/" aria-label="HH Next-Level Epoxy home"><img src="/logo.png" alt="HH Next-Level Epoxy" height="52"></a>
+<button type="button" aria-label="Menu" aria-controls="hh-links" aria-expanded="false">☰</button>
+<div id="hh-links">
+<a href="/about.html">About</a>
+<details><summary>Services</summary><div class="hh-panel cols-3">
+<div><strong>Residential</strong>
+<a href="/services-residential-garage-floor-coatings.html">Garage floors</a>
+<a href="/services-residential-basement-floor-coatings.html">Basement floors</a>
+<a href="/services-residential-patio-coatings.html">Patios &amp; porches</a>
+<a href="/services.html">All services →</a>
+</div>
+<div><strong>Commercial</strong>
+<a href="/services-commercial-warehouse-floor-coatings.html">Warehouses</a>
+<a href="/services-commercial-office-floor-coatings.html">Offices</a>
+<a href="/services-commercial-restaurant-floor-coatings.html">Restaurants</a>
+<a href="/services-commercial-retail-floor-coatings.html">Retail stores</a>
+<a href="/services-commercial-showroom-floor-coatings.html">Showrooms</a>
+<a href="/services-commercial-school-floor-coatings.html">Schools</a>
+<a href="/services-commercial-church-floor-coatings.html">Churches</a>
+</div>
+<div><strong>Concrete services</strong>
+<a href="/services-flooring-services-surface-preparation.html">Surface preparation</a>
+<a href="/services-flooring-services-joint-filling.html">Joint filling</a>
+<a href="/services-flooring-services-self-leveling.html">Self-leveling</a>
+<a href="/services-flooring-services-baseboard-installation.html">Baseboards</a>
+<a href="/services-flooring-services-exterior-concrete-sealing.html">Exterior sealing</a>
+</div>
+</div></details>
+<details><summary>Areas</summary><div class="hh-panel cols-2">
+<div><strong>Service areas</strong>
+<a href="/areas-richmond.html">Richmond</a>
+<a href="/areas-kearney.html">Kearney</a>
+<a href="/areas-kansas-city.html">Kansas City</a>
+<a href="/areas-liberty.html">Liberty</a>
+<a href="/areas-independence.html">Independence</a>
+<a href="/areas-blue-springs.html">Blue Springs</a>
+</div>
+<div><strong>More communities</strong>
+<a href="/areas-cameron.html">Cameron</a>
+<a href="/areas-carrollton.html">Carrollton</a>
+<a href="/areas-chillicothe.html">Chillicothe</a>
+<a href="/areas-lexington.html">Lexington</a>
+<a href="/areas-odessa.html">Odessa</a>
+<a href="/areas-warrensburg.html">Warrensburg</a>
+<a href="/areas.html">All service areas →</a>
+</div>
+</div></details>
+<details><summary>Floor Types</summary><div class="hh-panel cols-1">
+<div><strong>Flooring systems</strong>
+<a href="/services-floor-types-flake-system-flooring.html">Flake systems</a>
+<a href="/services-floor-types-epoxy-flooring.html">Epoxy flooring</a>
+<a href="/services-floor-types-polyaspartic-flooring.html">Polyaspartic coatings</a>
+<a href="/services-floor-types-metallic-epoxy-flooring.html">Metallic epoxy</a>
+<a href="/services-floor-types-solid-color-epoxy.html">Solid color epoxy</a>
+<a href="/services-floor-types-grind-and-seal.html">Grind &amp; seal</a>
+</div>
+</div></details>
+<details><summary>Resources</summary><div class="hh-panel cols-1">
+<div><strong>Plan your project</strong>
+<a href="/gallery.html">Project gallery</a>
+<a href="/colors.html">Color options</a>
+<a href="/instant-quote.html">Price calculator</a>
+<a href="/blog-epoxy-flooring-cost.html">Flooring cost guide</a>
+<a href="/contact.html">Contact us</a>
+</div>
+</div></details>
+<details><summary>Blog</summary><div class="hh-panel cols-2">
+<div><strong>Choosing a floor</strong>
+<a href="/blog-epoxy-flooring-cost.html">Epoxy flooring costs</a>
+<a href="/blog-epoxy-vs-polyaspartic.html">Epoxy vs. polyaspartic</a>
+<a href="/blog-epoxy-flooring-kansas-city-climate.html">Kansas City weather</a>
+<a href="/blog-basement-epoxy-moisture.html">Basement moisture</a>
+<a href="/blog-commercial-epoxy-flooring-kansas-city.html">Commercial floors</a>
+<a href="/blog.html">All articles →</a>
+</div>
+<div><strong>Prep &amp; care</strong>
+<a href="/blog-grind-concrete-before-epoxy.html">Grinding concrete</a>
+<a href="/blog-epoxy-over-existing-concrete.html">Coating old concrete</a>
+<a href="/blog-epoxy-installation-time.html">Installation &amp; cure time</a>
+<a href="/blog-how-to-clean-epoxy-floor.html">Cleaning epoxy</a>
+<a href="/blog-why-epoxy-floors-fail.html">Why coatings fail</a>
+</div>
+</div></details>
+<a class="hh-price" href="/instant-quote.html">⚡ Instant Price</a>
+<a class="hh-quote" href="/contact.html">Get Free Quote →</a>
+</div>
 </div>
 </nav>
-<!-- MOBILE DRAWER -->
-<div class="mobile-drawer" id="drawer">
-<a class="mob-link" href="about.html" onclick="closeNav()">About</a>
-<div class="mob-section">Services</div>
-<a class="mob-link mob-sub" href="services-residential-garage-floor-coatings.html" onclick="closeNav()">Garage Floor Coatings</a>
-<a class="mob-link mob-sub" href="services-residential-basement-floor-coatings.html" onclick="closeNav()">Basement Floor Coatings</a>
-<a class="mob-link mob-sub" href="services-residential-patio-coatings.html" onclick="closeNav()">Patio Coatings</a>
-<a class="mob-link mob-sub" href="services-commercial-warehouse-floor-coatings.html" onclick="closeNav()">Commercial Flooring</a>
-<a class="mob-link mob-sub" href="services-floor-types-metallic-epoxy-flooring.html" onclick="closeNav()">Metallic Epoxy</a>
-<a class="mob-link mob-sub" href="services.html" onclick="closeNav()">View All Services →</a>
-<div class="mob-section">Service Areas</div>
-<a class="mob-link mob-sub" href="areas-kansas-city.html" onclick="closeNav()">Kansas City Area</a>
-<a class="mob-link mob-sub" href="areas-richmond.html" onclick="closeNav()">Richmond, MO</a>
-<a class="mob-link mob-sub" href="areas-kearney.html" onclick="closeNav()">Kearney, MO</a>
-<a class="mob-link mob-sub" href="areas-carrollton.html" onclick="closeNav()">Carrollton, MO</a>
-<a class="mob-link mob-sub" href="areas.html" onclick="closeNav()">View All Areas →</a>
-<div class="mob-section">More</div>
-<a class="mob-link" href="gallery.html" onclick="closeNav()">Gallery</a>
-<a class="mob-link" href="colors.html" onclick="closeNav()">Colors</a>
-<a class="mob-link" href="blog.html" onclick="closeNav()">Blog</a>
-<a class="mob-link mob-calc" href="instant-quote.html" onclick="closeNav()">⚡ Instant Price Calculator</a>
-<a class="mob-link mob-cta" href="contact.html" onclick="closeNav()" style="background:#E6FF00!important;color:#111827!important">Get Free Quote →</a>
-</div>
+<!-- End HH navigation -->
 <section class="hero-int">
 <div class="hero-int-inner">
 <div class="bc"><a href="/">Home</a><span>›</span><a href="areas.html">Service Areas</a><span>›</span><span style="color:rgba(255,255,255,.65)">Liberty, MO</span></div>
@@ -390,22 +443,7 @@ function tf(el){
   if(!isOpen){item.classList.add('open');}
 }
 </script>
-<script>
-function toggleNav(){
-  var btn=document.getElementById('ham');
-  var drawer=document.getElementById('drawer');
-  btn.classList.toggle('open');
-  drawer.classList.toggle('open');
-  document.body.style.overflow=drawer.classList.contains('open')?'hidden':'';
-}
-function closeNav(){
-  document.getElementById('ham').classList.remove('open');
-  document.getElementById('drawer').classList.remove('open');
-  document.body.style.overflow='';
-}
-// Close drawer on resize to desktop
-window.addEventListener('resize',function(){if(window.innerWidth>900)closeNav();});
-</script>
+
 
 <!-- STICKY MOBILE CALL BUTTON -->
 <div id="mob-sticky-call" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;padding:12px 16px 20px;background:linear-gradient(to top,rgba(5,10,18,.98),rgba(5,10,18,.85) 70%,transparent);pointer-events:none">
