@@ -29,21 +29,36 @@
       fields.system.value, color, fields.concrete_condition.value, fields.layout_difficulty.value].filter(Boolean).join(' · ');
 
     function step(second) {
-      project.hidden = second;
+      project.querySelector('[data-next]').hidden = second;
+      form.querySelector('[data-why]').hidden = second;
       details.disabled = details.hidden = !second;
       form.classList.toggle('second', second);
       form.querySelector('[data-summary]').textContent = summary();
       error.textContent = '';
-      form.closest('section').scrollIntoView({block:'start'});
+      (second ? details : project).scrollIntoView({block:'start'});
       (second ? fields.first_name : fields.sq_ft).focus({preventScroll:true});
     }
 
     if (project) {
+      const section = form.closest('section');
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          section.classList.toggle('in-view', entry.isIntersecting);
+        }).observe(section);
+      }
       const preview = project.querySelector('[data-preview]');
+      const lock = project.querySelector('[data-lock]');
+      const banner = project.querySelector('[data-color]');
+      banner.hidden = !color;
+      banner.textContent = 'Selected floor color: ' + color;
       function refresh() {
-        preview.textContent = fields.sq_ft.validity.valid
-          ? summary() + ' · Price ready to unlock'
-          : (color ? color + ' · ' : '') + 'Enter square feet to prepare your price range.';
+        const ready = fields.sq_ft.validity.valid;
+        preview.textContent = ready ? calculate(fields).estimated_range : '$—';
+        lock.textContent = ready ? 'Locked • Unlock below' : 'Enter square footage to start calculating';
+        form.querySelector('[data-summary]').textContent = ready ? summary() : '';
+        for (const preset of project.querySelectorAll('[data-size]')) {
+          preset.setAttribute('aria-pressed', String(preset.dataset.size === fields.sq_ft.value));
+        }
       }
       refresh();
       project.addEventListener('input', refresh);
@@ -58,7 +73,9 @@
         if (form.reportValidity()) step(true);
       };
       form.querySelector('[data-back]').onclick = () => step(false);
-      result.querySelector('[data-reset]').onclick = () => {
+      project.querySelector('[data-clear]').onclick = result.querySelector('[data-reset]').onclick = () => {
+        project.querySelector('details').open = false;
+        fields.phone.setCustomValidity('');
         form.reset();
         form.hidden = false;
         result.hidden = true;
@@ -71,7 +88,7 @@
     form.onsubmit = async event => {
       event.preventDefault();
       if (submit.disabled) return;
-      if (project && !project.hidden) return step(true);
+      if (project && details.hidden) return step(true);
       if (!/^1?[0-9]{10}$/.test(fields.phone.value.replace(/[ ().+-]/g, ''))) {
         fields.phone.setCustomValidity('Enter a 10-digit phone number including area code.');
         return fields.phone.reportValidity();
@@ -93,7 +110,8 @@
         if (!response.ok) throw new Error('Submission failed');
         form.hidden = true;
         result.hidden = false;
-        result.focus();
+        result.focus({preventScroll:true});
+        result.scrollIntoView({block:'start'});
       } catch {
         error.textContent = 'We couldn’t confirm your request. Please try again or call (816) 419-4287.';
       } finally {

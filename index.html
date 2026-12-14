@@ -697,7 +697,7 @@ footer{background:#080f18;padding:60px 20px 26px}
 <p style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:14px">💡 <em>Want a quick price estimate before calling? Use the <a href="instant-quote.html" style="color:var(--ac);font-weight:700">Instant Price Calculator</a> — takes 60 seconds.</em></p>
 <div class="hero-btns">
 <a class="btn-hero-primary" href="#quote-form">🚀 Get Free Quote</a>
-<a class="btn-hero-calc" href="instant-quote.html">⚡ Instant Price Calculator</a>
+<a class="btn-hero-calc" href="#calculator">⚡ Instant Price Calculator</a>
 <a class="btn-hero-phone" href="tel:8164194287">📞 (816) 419-4287</a>
 </div>
 <div class="hero-trust">
@@ -735,6 +735,74 @@ footer{background:#080f18;padding:60px 20px 26px}
 <div class="ti"><span class="ti-ico">📍</span><div class="ti-txt"><strong>Locally Owned — Richmond Area</strong><span>Serving Ray County, Clay County &amp; nearby Missouri communities</span></div></div>
 </div>
 </div>
+<section id="calculator" data-no-motion>
+<header class="cost-intro">
+<strong>Instant price calculator</strong>
+<h2>What could your floor cost?</h2>
+<p>Enter your project details, then unlock your price range. We’ll also receive your request for a free estimate, so you only need to fill out one form.</p>
+</header>
+<div class="lead-card">
+<form class="lead" method="POST" name="calculator" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="calculator">
+<p hidden><label>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<input type="hidden" name="page_url">
+<div data-project>
+<div class="steps"><strong>Step 1: Project details</strong><strong>Step 2: Unlock price</strong></div>
+<h2>Step 1: Enter project details</h2>
+<p>Choose your options to calculate your estimated price range.</p>
+<p data-color hidden></p>
+<div class="lead-grid"><label>Project type<select required name="project_type"><option>Garage Floor</option><option>Basement / Man Cave</option><option>Patio / Outdoor</option><option>Commercial</option><option>Shop / Outbuilding</option></select></label>
+<label>Square footage<input name="sq_ft" type="number" min="1" required placeholder="e.g. 550"></label>
+<label>Coating system<select required name="system"><option>Full Broadcast Flake</option></select></label><label>Concrete condition<select required name="concrete_condition"><option>Good Condition</option><option>Average / Minor Repairs</option><option>Cracks / Pitting / More Prep</option></select></label></div><label>Project layout<select required name="layout_difficulty"><option>Standard Open Area</option><option>Some Edges / Obstacles</option><option>Tight / Detailed Layout (More Labor Required)</option></select></label>
+<details><summary>Common project sizes</summary><div class="presets"><button type="button" data-size="250" data-type="0">1-car · 250 ft²</button><button type="button" data-size="450" data-type="0">2-car · 450 ft²</button><button type="button" data-size="650" data-type="0">3-car · 650 ft²</button><button type="button" data-size="400" data-type="1">Basement · 400 ft²</button><button type="button" data-size="300" data-type="2">Patio · 300 ft²</button><button type="button" data-size="1500" data-type="3">Commercial · 1,500 ft²</button></div></details>
+<div class="live-box">
+<strong>🔒 Live estimate preview</strong>
+<p>Your estimated price range</p>
+<div class="range-wrap"><span data-preview aria-hidden="true">$—</span>
+<span data-lock role="status">Enter square footage to start calculating</span></div>
+<p>Unlock your price range and request a free on-site estimate in one step.</p>
+</div>
+<button type="button" data-next>Unlock My Price Range →</button>
+<button type="button" data-clear>Reset Calculator</button>
+</div>
+<fieldset disabled hidden>
+<h2>Step 2: Unlock your price</h2>
+<p>Enter your contact information to reveal your ballpark estimate.</p>
+<p data-summary></p>
+<div class="lead-grid">
+<label>First name<input name="first_name" autocomplete="given-name" required pattern=".*\S.*"></label>
+<label>Last name<input name="last_name" autocomplete="family-name" required pattern=".*\S.*"></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+<label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Best time to contact<select required name="best_time_to_contact"><option value="">Select one</option><option>Morning (8 AM – noon)</option><option>Afternoon (noon – 5 PM)</option><option>Evening (after 5 PM)</option><option>Any time</option></select></label>
+</div>
+<p role="alert"></p>
+<button type="submit">Reveal My Ballpark Price Range →</button>
+<button type="button" data-back>← Back to project details</button>
+</fieldset>
+<input type="hidden" name="estimated_price_low"><input type="hidden" name="estimated_price_high"><input type="hidden" name="estimated_range"><input type="hidden" name="low_rate_per_sqft"><input type="hidden" name="high_rate_per_sqft"><input type="hidden" name="selected_floor_color">
+<aside data-why>
+<h2>Why use this calculator?</h2>
+<p><b>Plan your budget.</b> Measure the length and width in feet and multiply them, or choose a common project size.</p>
+<p><b>Account for prep.</b> Cracks, pitting and detailed layouts can change the amount of work your floor needs.</p>
+<p><b>Confirm the details.</b> We’ll check the slab and measurements on site before providing a written quote. Premium colors cost extra.</p>
+</aside>
+</form>
+<div class="lead-result" hidden tabindex="-1">
+<strong>✓ Price unlocked</strong>
+<h2>Estimated ballpark investment</h2>
+<output></output>
+<p data-details></p>
+<h3>What’s included</h3>
+<ul><li>Diamond grinding</li><li>Surface preparation</li><li>Coating installation</li><li>Protective topcoat</li></ul>
+<p>We received your request. We’ll follow up to arrange your free on-site estimate and confirm measurements, repairs and finish options before quoting a final price.</p>
+<a href="tel:8164194287">Call (816) 419-4287</a>
+<button type="button" data-reset>Start over</button>
+</div>
+<noscript>Enable JavaScript for instant pricing or <a href="contact.html">request a free estimate</a>.</noscript>
+</div>
+</section>
 <!-- ABOUT -->
 <section class="section about-bg">
 <div class="section-inner">
@@ -980,50 +1048,7 @@ footer{background:#080f18;padding:60px 20px 26px}
 </div>
 </section>
 
-<section id="calculator" data-no-motion>
-<div class="lead-card">
-<form class="lead" method="POST" name="calculator" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="calculator">
-<p hidden><label>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<input type="hidden" name="page_url">
-<div class="steps"><strong>1 · Project details</strong><strong>2 · Unlock price</strong></div>
-<div data-project>
-<h2>Floor coating cost calculator</h2>
-<div class="lead-grid"><label>Project type<select required name="project_type"><option>Garage Floor</option><option>Basement / Man Cave</option><option>Patio / Outdoor</option><option>Commercial</option><option>Shop / Outbuilding</option></select></label>
-<label>Square feet<input name="sq_ft" type="number" min="1" required placeholder="e.g. 550"></label>
-<label>Coating system<select required name="system"><option>Full Broadcast Flake</option></select></label><label>Concrete condition<select required name="concrete_condition"><option>Good Condition</option><option>Average / Minor Repairs</option><option>Cracks / Pitting / More Prep</option></select></label></div><label>Project layout<select required name="layout_difficulty"><option>Standard Open Area</option><option>Some Edges / Obstacles</option><option>Tight / Detailed Layout (More Labor Required)</option></select></label>
-<details><summary>Common project sizes</summary><div class="presets"><button type="button" data-size="250" data-type="0">1-car · 250 ft²</button><button type="button" data-size="450" data-type="0">2-car · 450 ft²</button><button type="button" data-size="650" data-type="0">3-car · 650 ft²</button><button type="button" data-size="400" data-type="1">Basement · 400 ft²</button><button type="button" data-size="300" data-type="2">Patio · 300 ft²</button><button type="button" data-size="1500" data-type="3">Commercial · 1,500 ft²</button></div></details>
-<p data-preview aria-live="polite">Enter square feet to prepare your price range.</p>
-<button type="button" data-next>Unlock my price range →</button>
-</div>
-<fieldset disabled hidden>
-<h2>Unlock your price range</h2>
-<p data-summary></p>
-<button type="button" data-back>← Edit project</button>
-<p>Enter your details to see your estimate and have HH follow up about your project.</p>
-<div class="lead-grid">
-<label>First name<input name="first_name" autocomplete="given-name" required pattern=".*\S.*"></label>
-<label>Last name<input name="last_name" autocomplete="family-name" required pattern=".*\S.*"></label>
-<label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
-<label>ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required></label>
-</div>
-<label>Email<input name="email" type="email" autocomplete="email" required></label>
-<label>Best time to contact<select required name="best_time_to_contact"><option value="">Select one</option><option>Morning (8 AM – noon)</option><option>Afternoon (noon – 5 PM)</option><option>Evening (after 5 PM)</option><option>Any time</option></select></label>
-<p role="alert"></p>
-<button type="submit">Reveal my price range →</button>
-</fieldset>
-<input type="hidden" name="estimated_price_low"><input type="hidden" name="estimated_price_high"><input type="hidden" name="estimated_range"><input type="hidden" name="low_rate_per_sqft"><input type="hidden" name="high_rate_per_sqft"><input type="hidden" name="selected_floor_color">
-<small>Standard flake pricing. Premium colors cost extra. We confirm measurements and slab condition on site.</small>
-</form>
-<div class="lead-result" hidden tabindex="-1">
-<h2>Your estimated range</h2><output></output><p data-details></p>
-<p>We’ll follow up to confirm the scope and arrange a free on-site estimate.</p>
-<a href="tel:8164194287">Call (816) 419-4287</a>
-<button type="button" data-reset>Calculate another floor</button>
-</div>
-<noscript>Enable JavaScript for instant pricing or <a href="contact.html">request a free estimate</a>.</noscript>
-</div>
-</section>
+
 
 <!-- REVIEWS -->
 <section class="section rev-bg">
